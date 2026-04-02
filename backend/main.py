@@ -91,6 +91,8 @@ async def upload(file: UploadFile = File(...), _=Depends(verify)):
     elif file.filename.endswith(".pdf"):
         try:
             import pdfplumber, io
+import utils.transport
+import utils.session
             with pdfplumber.open(io.BytesIO(content)) as pdf:
                 text = "\n".join(p.extract_text() or "" for p in pdf.pages)
         except Exception as e:
